@@ -1,0 +1,7 @@
+pandas
+openpyxl
+pypdf
+langchain
+faiss-cpu
+sentence-transformers
+openai
