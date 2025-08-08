@@ -5,3 +5,6 @@ langchain
 faiss-cpu
 sentence-transformers
 openai
+langchain-openai
+langchain-huggingface
+ollama

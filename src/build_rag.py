@@ -2,11 +2,11 @@ import os
 import pandas as pd
 from pypdf import PdfReader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.embeddings import OpenAIEmbeddings
-from langchain.vectorstores import FAISS
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
 
 # Define paths
-DATA_DIR = "../data"
+DATA_DIR = "data"
 PDF_FILES = [
     "001 LEY Nº 29783 SISTEMA DE GESTION DE SST (EDITADO - Set20).pdf",
     "Anexo 1 RM 050-2013 Formatos de Registros.pdf",
@@ -46,7 +46,7 @@ def create_vector_store(chunks):
     # or use a different embedding model compatible with GPT-OSS.
     # For simplicity, using a placeholder for OpenAIEmbeddings.
     # You'll need to set your OpenAI API key as an environment variable or pass it.
-    embeddings = OpenAIEmbeddings() # Replace with your GPT-OSS compatible embeddings
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2") # Using a GPT-OSS compatible embeddings model
     vector_store = FAISS.from_texts(chunks, embeddings)
     vector_store.save_local(VECTOR_DB_PATH)
     print(f"Vector store created and saved to {VECTOR_DB_PATH}")
